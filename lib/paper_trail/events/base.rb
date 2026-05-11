@@ -276,7 +276,8 @@ module PaperTrail
 
       # Returns an object which can be assigned to the `object_changes`
       # attribute of a nascent version record. If the `object_changes` column is
-      # a postgres `json` column, then a hash can be used in the assignment,
+      # a native `json` or `jsonb` column (`json` on PostgreSQL and MySQL 5.7+;
+      # `jsonb` on PostgreSQL), then a hash can be used in the assignment,
       # otherwise the column is a `text` column, and we must perform the
       # serialization here, using `PaperTrail.serializer`.
       #
@@ -314,10 +315,11 @@ module PaperTrail
       end
 
       # Returns an object which can be assigned to the `object` attribute of a
-      # nascent version record. If the `object` column is a postgres `json`
-      # column, then a hash can be used in the assignment, otherwise the column
-      # is a `text` column, and we must perform the serialization here, using
-      # `PaperTrail.serializer`.
+      # nascent version record. If the `object` column is a native `json` or
+      # `jsonb` column (`json` on PostgreSQL and MySQL 5.7+; `jsonb` on
+      # PostgreSQL), then a hash can be used in the assignment, otherwise the
+      # column is a `text` column, and we must perform the serialization here,
+      # using `PaperTrail.serializer`.
       #
       # @api private
       def recordable_object(is_touch)

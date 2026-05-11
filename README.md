@@ -1303,11 +1303,13 @@ method.  These serializers are included in the gem for your convenience:
 * [PaperTrail::Serializers::YAML][24] - Default
 * [PaperTrail::Serializers::JSON][25]
 
-#### PostgreSQL JSON column type support
+#### JSON column type support
 
-If you use PostgreSQL, and would like to store your `object` (and/or
-`object_changes`) data in a column of [type `json` or type `jsonb`][26], specify
-`json` instead of `text` for these columns in your migration:
+If you would like to store your `object` (and/or `object_changes`) data in a
+native JSON column, specify `json` (or `jsonb`) instead of `text` for these
+columns in your migration. The `json` column type is supported by PostgreSQL
+and by MySQL 5.7+; [`jsonb`][26] is PostgreSQL-only. The examples below use
+PostgreSQL, but the same approach works on MySQL with a `json` column.
 
 ```ruby
 create_table :versions do |t|
@@ -1318,8 +1320,8 @@ create_table :versions do |t|
 end
 ```
 
-If you use the PostgreSQL `json` or `jsonb` column type, you do not need
-to specify a `PaperTrail.serializer`.
+If you use a native `json` or `jsonb` column type, you do not need to specify
+a `PaperTrail.serializer`.
 
 ##### Convert existing YAML data to JSON
 

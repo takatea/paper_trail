@@ -26,8 +26,8 @@ module PaperTrail
       # Modifies `changes` in place.
       # TODO: Return a new hash instead.
       def alter(changes, serialization_method)
-        # Don't serialize non-encrypted before values before inserting into columns of type
-        # `JSON` on `PostgreSQL` databases.
+        # Don't serialize non-encrypted before values before inserting into a native
+        # `json`/`jsonb` column (`json` on PostgreSQL and MySQL 5.7+; `jsonb` on PostgreSQL).
         changes_to_serialize =
           object_changes_col_is_json? ? changes.slice(*@encrypted_attributes) : changes.clone
         return changes if changes_to_serialize.blank?

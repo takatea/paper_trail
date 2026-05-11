@@ -168,14 +168,16 @@ module PaperTrail
         true
       end
 
-      # Returns whether the `object` column is using the `json` type supported
-      # by PostgreSQL.
+      # Returns whether the `object` column is using a native JSON column type
+      # (`json` or `jsonb`). `json` is supported by PostgreSQL and MySQL 5.7+;
+      # `jsonb` is PostgreSQL-only.
       def object_col_is_json?
         %i[json jsonb].include?(columns_hash["object"].type)
       end
 
-      # Returns whether the `object_changes` column is using the `json` type
-      # supported by PostgreSQL.
+      # Returns whether the `object_changes` column is using a native JSON
+      # column type (`json` or `jsonb`). `json` is supported by PostgreSQL and
+      # MySQL 5.7+; `jsonb` is PostgreSQL-only.
       def object_changes_col_is_json?
         %i[json jsonb].include?(columns_hash["object_changes"].try(:type))
       end
